@@ -1,4 +1,17 @@
-# Tallied template
+# Stats
+
+My GitHub activity, counted by [Tallied](https://github.com/stunnas/tallied) and published to
+[stunnas.github.io/stats](https://stunnas.github.io/stats/tallied.json) every day. Tallied's sources aren't built yet, so
+the file has no activity in it so far.
+
+## Preview
+
+Tallied doesn't draw cards yet. Until it does, the preview is the published data file:
+[`tallied.json`](https://stunnas.github.io/stats/tallied.json). Cards will be shown here once a release makes them.
+
+---
+
+## About these files
 
 The files a user copies into their own account to run Tallied: one workflow that calls the Tallied Action pinned to a
 commit SHA, a config file, a Dependabot config that keeps the pins current, and this README.
