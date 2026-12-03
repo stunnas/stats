@@ -1,2 +1,56 @@
-# stats
-My GitHub stats, published by Tallied
+# Tallied template
+
+The files a user copies into their own account to run Tallied: one workflow that calls the Tallied Action pinned to a
+commit SHA, a config file, a Dependabot config that keeps the pins current, and this README.
+
+**Status:** pre-release. The workflow pins the Action to a release's commit, and the comment on each `uses:` line names
+the release. While `stunnas/tallied` is private, only private repos in the same account can use it, and only after
+`stunnas/tallied`'s Settings → Actions → General → Access allows repos owned by that account. Pages on a private repo
+needs a paid plan; the site itself is public. The run collects nothing yet: it publishes a data file with no activity
+in it.
+
+| File                            | Job                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `.github/workflows/tallied.yml` | Runs daily and on demand: reads and checks (`read`), then commits (`write`) and publishes (`pages`) |
+| `tallied.yml`                   | The config: sources, groups and what private work shows                                             |
+| `.github/dependabot.yml`        | Weekly updates for the pinned actions, 14 days after each release                                   |
+
+## Setting it up
+
+1. Make a repo from these files in your personal account. Repos owned by an organization aren't supported: only the
+   repo's owner can approve changes, and an organization has no person to do it.
+2. Settings → Pages → Source: **GitHub Actions**, with **Enforce HTTPS** on. Then Settings → Environments →
+   `github-pages`: limit deployments to the default branch, so only this workflow on that branch can publish. This
+   also protects what you approve, which is read back from the deployed site.
+3. Add each source's token as the repository secret `tallied.yml` names (`TALLIED_SOURCE_1` for the first). Each is a
+   read-only token; the `read` job is the only one that sees it. For each source after the first, also add its line
+   under the `read` step's `env:` in the workflow, such as `TALLIED_SOURCE_2: ${{ secrets.TALLIED_SOURCE_2 }}`.
+4. Recommended: add a ruleset on the default branch, so only you can change `tallied.yml` and the workflow, and one
+   that lets only GitHub Actions push to the `tallied` branch, which will hold your data file's history.
+5. Run the workflow from the Actions tab. Nothing is approved yet, so this first run publishes no activity: its job
+   summary lists what's waiting, by its place in `tallied.yml` (such as `/sources/0: a new source`). Check those
+   entries, then start a new run (**Run workflow**, not **Re-run**) with **Approve waiting changes** ticked. From then
+   on it runs daily.
+
+## Approving changes
+
+Any change to `tallied.yml` that would show more (a new source or a source given another secret, a newly named repo or
+owner, a new anonymous row, a row's `show` raised, or `showCount` turned on) waits the same way: daily runs keep
+publishing what you approved, and list the change in their summary until you start a new run by hand on the default
+branch with the box ticked. Ticking it approves everything in `tallied.yml` on that branch at that moment, so check the
+file first. Only a new run you start yourself can approve; the box does nothing on a re-run (it keeps the first
+attempt's `tallied.yml`, which may be out of date), on a scheduled run, on another branch, or on a run someone else
+starts. Re-running only a run's failed jobs never publishes an earlier attempt's files: if `read` passed before,
+nothing is published, and if `read` runs again, it approves nothing, like a scheduled run. To approve, start a new run.
+
+What you approved is read back from your deployed `tallied.json`, so the `read` job needs `pages: read` to find your
+Pages site. If that read fails (GitHub is down, the site isn't HTTPS, or the file is damaged or from an older version of
+Tallied), a run without approval stops without publishing, and your last deploy stays as it was. A new run by hand with
+the box ticked publishes again, so after an update that changes the data file's version, approve one new run. Right
+after you approve, the site can take a few minutes to serve the new file; a run in that window may hold the changes back
+again, so approve again if it does. Approval is only as safe as your default branch and your Pages site: anyone who can
+change either could approve changes for you.
+
+The `read` job runs the leak test on everything it would publish, the job summary of every run that publishes
+included, and stops the run before uploading anything if a name or ID you haven't chosen to show would appear. The run's log is public, so private names
+it learns are masked there.
