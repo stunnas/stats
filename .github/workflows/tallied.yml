@@ -45,16 +45,19 @@ jobs:
           sparse-checkout: tallied.yml
           sparse-checkout-cone-mode: false
       - name: Read, publish and run the leak test
-        uses: stunnas/tallied@9661f439aaa95f6273d3c4d44954e4724fa9ab13 # v0.1.0
+        uses: stunnas/tallied@324deeb502b211cdcd2f975181f119ac9293dc86 # v0.2.0
         with:
           command: read
           config: tallied.yml
           out-dir: ${{ runner.temp }}/tallied
           token: ${{ github.token }}
           approve: ${{ inputs.approve }}
-        # Each source's token, named in tallied.yml, is listed here, and only here.
+        # Each source's token, named in tallied.yml, is listed here, and only here, with the addresses you commit with.
+        # Add `TALLIED_SOURCE_1_OWNER: ${{ secrets.TALLIED_SOURCE_1_OWNER }}` only if that token can see no private repo
+        # (README step 3).
         env:
           TALLIED_SOURCE_1: ${{ secrets.TALLIED_SOURCE_1 }}
+          TALLIED_EMAILS: ${{ secrets.TALLIED_EMAILS }}
       - name: Upload the checked files for the tallied branch
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -83,7 +86,7 @@ jobs:
           name: tallied-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tallied
       - name: Commit, only if something changed
-        uses: stunnas/tallied@9661f439aaa95f6273d3c4d44954e4724fa9ab13 # v0.1.0
+        uses: stunnas/tallied@324deeb502b211cdcd2f975181f119ac9293dc86 # v0.2.0
         with:
           command: write
           out-dir: ${{ runner.temp }}/tallied
