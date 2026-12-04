@@ -2,7 +2,8 @@
 
 My GitHub activity, counted by [Tallied](https://github.com/stunnas/tallied) and published to
 [stunnas.github.io/stats](https://stunnas.github.io/stats/tallied.json) every day, from the sources in
-[`tallied.yml`](tallied.yml): commits and lines from git, PRs, reviews and issues from GitHub's API.
+[`tallied.yml`](tallied.yml): commits and lines from git; PRs, reviews, issues, releases, repos' stars and forks, and
+followers from GitHub's API.
 
 ## Preview
 
@@ -21,7 +22,8 @@ the release. Your repo can be public or private; Pages and environments on a pri
 itself is always public. On a public repo, `tallied.yml` is public too, so give private repos only by node ID: a group's
 `repos` also accepts `owner/name`, but only for a public repo, and the run refuses a private one given that way. Don't
 put a name or an email in a free-text field (a group's label or an `exclude` glob). Each run reads your commits, PRs,
-reviews and issues through the source tokens; which repos count is set out in the Tallied repo's README.
+reviews, issues and releases, and the repos' stars and forks, through the source tokens; which repos count is set out in
+the Tallied repo's README.
 
 | File                            | Job                                                                                                 |
 | ------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -77,12 +79,12 @@ reviews and issues through the source tokens; which repos count is set out in th
 ## Approving changes
 
 Any change to `tallied.yml` that would show more (a new source or a source given another secret, a newly named repo or
-owner, a new anonymous row, a row's `show` raised, or `showCount` turned on) waits the same way: daily runs keep
-publishing what you approved, and list the change in their summary until you start a new run by hand on the default
-branch with the box ticked. Ticking it approves everything in `tallied.yml` on that branch at that moment, so check the
-file first. Only a new run you start yourself can approve; the box does nothing on a re-run (it keeps the first
-attempt's `tallied.yml`, which may be out of date), on a scheduled run, on another branch, or on a run someone else
-starts. Re-running only a run's failed jobs never publishes an earlier attempt's files: if `read` passed before,
+owner, a new anonymous row, a row's `show` raised, or `showCount` or `firstReviewTimes` turned on) waits the same way:
+daily runs keep publishing what you approved, and list the change in their summary until you start a new run by hand on
+the default branch with the box ticked. Ticking it approves everything in `tallied.yml` on that branch at that moment,
+so check the file first. Only a new run you start yourself can approve; the box does nothing on a re-run (it keeps the
+first attempt's `tallied.yml`, which may be out of date), on a scheduled run, on another branch, or on a run someone
+else starts. Re-running only a run's failed jobs never publishes an earlier attempt's files: if `read` passed before,
 nothing is published, and if `read` runs again, it approves nothing, like a scheduled run. To approve, start a new run.
 
 What you approved is read back from your deployed `tallied.json`, so the `read` job needs `pages: read` to find your
