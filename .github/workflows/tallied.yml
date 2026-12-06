@@ -60,8 +60,9 @@ jobs:
           permission-metadata: read
           permission-pull-requests: read
       # Source 2 is an organization, read through the same run App installed there (README step 3). Its login is the
-      # environment secret TALLIED_SOURCE_2_OWNER, so it stays out of this file and is masked in the log. Don't change
-      # `owner` or that secret's value: add a new source instead (README step 3).
+      # environment secret TALLIED_SOURCE_2_OWNER, so it stays out of this file and is masked in the log; tallied.yml
+      # names this owner on purpose (`named.owners`). Don't change `owner` or that secret's value: add a new source
+      # instead (README step 3).
       - name: Make source 2's read-only token
         id: source-2
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

@@ -12,3 +12,6 @@ sources:
   - label: s2
     kind: github
     secret: TALLIED_SOURCE_2
+# Owners shown by name: their public repos appear by name. Private repos stay unnamed either way.
+named:
+  owners: [aylet-studios]
