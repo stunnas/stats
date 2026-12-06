@@ -2,13 +2,12 @@
 
 My GitHub activity, counted by [Tallied](https://github.com/stunnas/tallied) and published to
 [stunnas.github.io/stats](https://stunnas.github.io/stats/tallied.json) every day, from the sources in
-[`tallied.yml`](tallied.yml): commits and lines from git; PRs, reviews, issues, releases, repos' stars and forks, and
-followers from GitHub's API.
+[`tallied.yml`](tallied.yml). What a run reads and publishes is set out in the Tallied repo's README.
 
 ## Preview
 
-Tallied doesn't draw cards yet. Until it does, the preview is the published data file:
-[`tallied.json`](https://stunnas.github.io/stats/tallied.json). Cards will be shown here once a release makes them.
+Tallied v0.4.0 draws cards; they'll be shown here after its first run here makes them. Until then, the preview is the
+published data file: [`tallied.json`](https://stunnas.github.io/stats/tallied.json).
 
 ---
 
