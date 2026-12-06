@@ -2,7 +2,7 @@
 
 My GitHub activity, counted by [Tallied](https://github.com/stunnas/tallied) and published to
 [stunnas.github.io/stats](https://stunnas.github.io/stats/tallied.json) every day, from the settings in
-[`tallied.yml`](tallied.yml). Private work counts in every total; private repos are never named.
+[`tallied.yml`](tallied.yml). Private work the App can read counts in the totals; private repos are never named.
 
 ## Preview
 
@@ -20,15 +20,16 @@ are in the published data file, [`tallied.json`](https://stunnas.github.io/stats
 
 ## Why these differ from my GitHub profile
 
-GitHub's "contributions in the last year" adds every kind of contribution into one number: commits, PRs opened,
-reviews, issues and repos created. Tallied shows each kind on its own, so a squash-merged PR, which GitHub adds in
-twice (as the PR and as its commit), shows here as one commit and one PR merged, in separate figures. The Profile and
-Commit style cards also leave merge commits out, and languages count only the lines I changed, not the size of every
-file. The Tallied README's
+GitHub's "contributions in the last year" adds every kind of contribution into one number. Tallied shows each kind on
+its own, so the figures here won't add up to GitHub's. A squash-merged PR, for one, is two contributions on GitHub,
+the PR and its commit; here it's one PR merged and one commit, in separate figures. The Tallied README's
 ["Why your numbers differ from GitHub's"](https://github.com/stunnas/tallied#why-your-numbers-differ-from-githubs)
 goes through each difference.
 
 ---
+
+The files in this repo are my own setup, with an organization as a second source. To set up yours, copy the files
+from Tallied's `template` folder, as step 1 below links, not the ones here.
 
 ## Set up your own
 
