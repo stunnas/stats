@@ -9,3 +9,6 @@ sources:
   - label: s1
     kind: github
     secret: TALLIED_SOURCE_1
+  - label: s2
+    kind: github
+    secret: TALLIED_SOURCE_2
