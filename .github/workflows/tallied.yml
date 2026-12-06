@@ -59,6 +59,21 @@ jobs:
           permission-issues: read
           permission-metadata: read
           permission-pull-requests: read
+      # Source 2 is an organization, read through the same run App installed there (README step 3). Its login is the
+      # environment secret TALLIED_SOURCE_2_OWNER, so it stays out of this file and is masked in the log. Don't change
+      # `owner` or that secret's value: add a new source instead (README step 3).
+      - name: Make source 2's read-only token
+        id: source-2
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TALLIED_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TALLIED_APP_KEY }}
+          # Every repo the installation's selection includes is read on purpose: the selection is how you keep repos out.
+          owner: ${{ secrets.TALLIED_SOURCE_2_OWNER }} # zizmor: ignore[github-app]
+          permission-contents: read
+          permission-issues: read
+          permission-metadata: read
+          permission-pull-requests: read
       - name: Read, publish and run the leak test
         uses: stunnas/tallied@9706916a6305e05cc21feea76c41dd9197fb6ad8 # v0.4.0
         with:
@@ -71,6 +86,7 @@ jobs:
         # with the optional addresses you commit with (README step 3).
         env:
           TALLIED_SOURCE_1: ${{ steps.source-1.outputs.token }}
+          TALLIED_SOURCE_2: ${{ steps.source-2.outputs.token }}
           TALLIED_EMAILS: ${{ secrets.TALLIED_EMAILS }}
       - name: Upload the checked files for the tallied branch
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
