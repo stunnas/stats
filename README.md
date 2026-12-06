@@ -6,8 +6,17 @@ My GitHub activity, counted by [Tallied](https://github.com/stunnas/tallied) and
 
 ## Preview
 
-Tallied v0.4.0 draws cards; they'll be shown here after its first run here makes them. Until then, the preview is the
-published data file: [`tallied.json`](https://stunnas.github.io/stats/tallied.json).
+The cards Tallied draws on every run, each also as a narrow version (`-narrow` before `.svg`). The figures behind them
+are in the published data file, [`tallied.json`](https://stunnas.github.io/stats/tallied.json).
+
+<img src="https://stunnas.github.io/stats/cards/profile.svg" alt="Tallied Profile card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/languages.svg" alt="Tallied Languages card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/activity.svg" alt="Tallied Activity card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/rhythm.svg" alt="Tallied Rhythm card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/pull-requests.svg" alt="Tallied Pull requests card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/commit-style.svg" alt="Tallied Commit style card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/projects.svg" alt="Tallied Projects card for @stunnas, past year, updated daily" dir="auto">
+<img src="https://stunnas.github.io/stats/cards/split.svg" alt="Tallied Public and private card for @stunnas, past year, updated daily" dir="auto">
 
 ---
 
