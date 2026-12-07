@@ -2,7 +2,8 @@
 # Every action is pinned to a full commit SHA (its tag in the comment), and Dependabot keeps the pins current.
 #
 # Each job gets only what it needs. `read` holds the run App's key and the source tokens and can only read; it checks everything with the
-# leak test before uploading anything. `write` and `pages` publish what `read` checked and see no tokens.
+# leak test before uploading anything, except the dashboard's own files, published only as exact copies of the Action's build.
+# `write` and `pages` publish what `read` checked and see no tokens.
 name: Tallied
 
 on:
@@ -76,7 +77,7 @@ jobs:
           permission-metadata: read
           permission-pull-requests: read
       - name: Read, publish and run the leak test
-        uses: stunnas/tallied@884734d419b424921a356faacb99548306867297 # v0.4.1
+        uses: stunnas/tallied@20fb1ff11ec5b609f507913ba741d97f904f077b # v0.5.0
         with:
           command: read
           config: tallied.yml
@@ -117,7 +118,7 @@ jobs:
           name: tallied-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tallied
       - name: Commit, only if something changed
-        uses: stunnas/tallied@884734d419b424921a356faacb99548306867297 # v0.4.1
+        uses: stunnas/tallied@20fb1ff11ec5b609f507913ba741d97f904f077b # v0.5.0
         with:
           command: write
           out-dir: ${{ runner.temp }}/tallied
