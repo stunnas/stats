@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.9.0",
+  "login": "stunnas",
+  "languages": {
+    "top": 5,
+    "minShare": 0.01
+  },
+  "cards": {
+    "layout": "signal",
+    "preset": "signal",
+    "mode": "auto",
+    "languageMarks": "logo",
+    "languageLogos": "respect",
+    "languageColorOverrides": {},
+    "trophies": []
+  }
+}
