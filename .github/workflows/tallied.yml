@@ -77,7 +77,7 @@ jobs:
           permission-metadata: read
           permission-pull-requests: read
       - name: Read, publish and run the leak test
-        uses: stunnas/tallied@11efde3b31a33f15203921cf551dc3e913ad05f1 # v0.5.4
+        uses: stunnas/tallied@8919080ce7b28900bf4d13915e7becf53a61b3ef # v0.6.0
         with:
           command: read
           config: tallied.yml
@@ -86,10 +86,13 @@ jobs:
           approve: ${{ inputs.approve }}
         # Each source's token, under the variable name tallied.yml's `secret` gives it, is listed here and only here,
         # with the optional addresses you commit with (Tallied's setup guide, "Add your other email addresses").
+        # TALLIED_SIGN_IN_URL is a repository variable: the address of your sign-in Worker, which a run publishes beside
+        # the dashboard for its Sign in. Left unset, the dashboard offers no Sign in.
         env:
           TALLIED_SOURCE_1: ${{ steps.source-1.outputs.token }}
           TALLIED_SOURCE_2: ${{ steps.source-2.outputs.token }}
           TALLIED_EMAILS: ${{ secrets.TALLIED_EMAILS }}
+          TALLIED_SIGN_IN_URL: ${{ vars.TALLIED_SIGN_IN_URL }}
       - name: Upload the checked files for the tallied branch
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -118,7 +121,7 @@ jobs:
           name: tallied-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tallied
       - name: Commit, only if something changed
-        uses: stunnas/tallied@11efde3b31a33f15203921cf551dc3e913ad05f1 # v0.5.4
+        uses: stunnas/tallied@8919080ce7b28900bf4d13915e7becf53a61b3ef # v0.6.0
         with:
           command: write
           out-dir: ${{ runner.temp }}/tallied
