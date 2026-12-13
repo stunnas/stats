@@ -1,0 +1,8 @@
+# Local files that never belong in this public repo.
+.env
+.env.*
+node_modules/
+.DS_Store
+.claude/settings.local.json
+# Review scratch files (diffs, check output, copied standards).
+.sillplate/
