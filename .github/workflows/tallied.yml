@@ -8,7 +8,7 @@ name: Tallied
 
 on:
   schedule:
-    - cron: "23 5 * * *" # daily; change the minute so runs spread out
+    - cron: "30 5 * * *" # daily at 05:30 UTC: a round time, off the busy top of the hour
   workflow_dispatch:
     inputs:
       approve:

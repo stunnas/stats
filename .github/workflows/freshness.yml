@@ -8,8 +8,8 @@ name: Freshness alarm
 
 on:
   schedule:
-    # Hours after tallied.yml's daily run (its cron, 05:23 UTC), so a run that starts late isn't a false alarm.
-    - cron: "23 14 * * *"
+    # Hours after tallied.yml's daily run (its cron, 05:30 UTC), so a run that starts late isn't a false alarm.
+    - cron: "30 14 * * *"
   workflow_dispatch:
 
 permissions: {}
