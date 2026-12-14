@@ -51,7 +51,7 @@ Settings tab unless it says otherwise.
   private repos are given by node ID only, and the run refuses a private repo given by name. Don't put a name or an
   email in a free-text field, such as a group's label or an `exclude` pattern.
 
-**Status:** pre-release. The workflow pins the Tallied Action to one release's commit, and the comment on that
+**Status:** pre-release. Both workflows pin the Tallied Action to the same release's commit, and the comment on each
 `uses:` line names the release.
 
 ### What's in this folder
@@ -59,6 +59,7 @@ Settings tab unless it says otherwise.
 | File                            | What it does                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------- |
 | `.github/workflows/tallied.yml` | Runs every day and whenever you start it: reads and checks your activity, then publishes it |
+| `.github/workflows/freshness.yml` | Checks daily that the site published in the last 36 hours; if not, it fails and GitHub emails you |
 | `tallied.yml`                   | Your settings: where to read from, how the cards look, and what private work shows          |
 | `.github/dependabot.yml`        | Keeps the pinned actions up to date each week, waiting 14 days after each release           |
 
@@ -66,9 +67,10 @@ Settings tab unless it says otherwise.
 
 1. **New repository** (the **+** at the top right of GitHub). Name it anything; `stats` works well. Your cards will
    live at `https://<your-login>.github.io/<repo-name>/`.
-2. Add this folder's three files at the same paths. The simplest way in the browser is **Add file → Create new file**
+2. Add this folder's four files at the same paths. The simplest way in the browser is **Add file → Create new file**
    once per file: type the path (typing `/` makes a folder), then paste the file's contents from the Tallied repo:
    - [`.github/workflows/tallied.yml`](https://github.com/stunnas/tallied/blob/main/template/.github/workflows/tallied.yml)
+   - [`.github/workflows/freshness.yml`](https://github.com/stunnas/tallied/blob/main/template/.github/workflows/freshness.yml)
    - [`tallied.yml`](https://github.com/stunnas/tallied/blob/main/template/tallied.yml)
    - [`.github/dependabot.yml`](https://github.com/stunnas/tallied/blob/main/template/.github/dependabot.yml)
 
