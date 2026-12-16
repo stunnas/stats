@@ -9,14 +9,14 @@ name: Tallied
 
 on:
   schedule:
-    # Every hour, at 17 past (off the top of the hour, GitHub's busiest time). It publishes once a day: the `due` job
+    # Every hour, at 15 past (off the top of the hour, GitHub's busiest time). It publishes once a day: the `due` job
     # lets through the first wake after tallied.yml's schedule.hour (06:00 in your timezone until you set it), and
     # for three hours after it a wake GitHub starts late or skips is caught up; the other wakes stop after that one
     # short job. On a private repo each counts as at least a minute of Actions time, about 700 a month. To wake once a
-    # day instead, set a daily cron such as "17 6 * * *" (in UTC), remove the `due` job, remove `needs: due` and read's
+    # day instead, set a daily cron such as "15 6 * * *" (in UTC), remove the `due` job, remove `needs: due` and read's
     # `if:` line, and cut keepalive's `if:` back to `github.event_name == 'schedule'`. If runs stop, freshness.yml
     # fails within about two days and GitHub emails you.
-    - cron: "17 * * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
       approve:
