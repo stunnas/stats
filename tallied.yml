@@ -15,3 +15,5 @@ sources:
 # Owners shown by name: their public repos appear by name. Private repos stay unnamed either way.
 named:
   owners: [aylet-studios]
+private:
+  showCount: true
