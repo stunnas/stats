@@ -256,7 +256,11 @@ Anything that would show more than before waits for your approval:
 - a newly named repo or owner;
 - a new anonymous row, or a row's `show` level raised;
 - `showCount` or `firstReviewTimes` turned on;
-- the Public and private card's first publish, and contributions elsewhere's first approval.
+- the Public and private card's first publish, and contributions elsewhere's first approval;
+- a group whose only active repo is private, as its row would be that repo's figures and languages (the Tallied
+  README's "Private work" lists the few cases that don't wait). Until you approve, the group is listed with no figures.
+  Approving it needs the environment secret `TALLIED_FINGERPRINT_KEY` (below). Only the run's job summary lists such a
+  group: the dashboard's Overview can't see it.
 
 The full list is in the header of `packages/core/src/publish/widening.ts` in the Tallied repo.
 
@@ -283,6 +287,18 @@ changes back again; if so, approve again.
 the same change as the new pin (an old one is refused), then approve one new run. An update can also make a `show`
 level publish more (the Tallied README's "Private work" lists which versions did), so check each anonymous row's
 `show` first.
+
+**Approving a group whose only active repo is private** records the group's label and a fingerprint of the label and
+that repo in `tallied.json`, never its ID: a keyed hash that only your runs, with the secret `TALLIED_FINGERPRINT_KEY`,
+can make, so no one else can work out which repo it is. Add the secret to the `tallied-sources` environment once, as
+random text of at least 32 characters, made and stored without showing it:
+
+```sh
+openssl rand -base64 32 | gh secret set TALLIED_FINGERPRINT_KEY --env tallied-sources
+```
+
+Without it, or with a key shorter than 32 characters or one character over and over, such a group always waits, and
+the job summary says so. Changing it makes each approved group wait once more.
 
 ## Keeping it safe
 
