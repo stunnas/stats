@@ -259,8 +259,9 @@ Anything that would show more than before waits for your approval:
 - the Public and private card's first publish, and contributions elsewhere's first approval;
 - a group whose only active repo is private, as its row would be that repo's figures and languages (the Tallied
   README's "Private work" lists the few cases that don't wait). Until you approve, the group is listed with no figures.
-  Approving it needs the environment secret `TALLIED_FINGERPRINT_KEY` (below). Only the run's job summary lists such a
-  group: the dashboard's Overview can't see it.
+  Approving it needs the environment secret `TALLIED_FINGERPRINT_KEY` (below). The run's job summary lists such a group,
+  and the published `tallied.json` names it in `heldGroups` (its label only) until you approve it. The dashboard's
+  Overview doesn't list held groups yet (a later Tallied release adds it).
 
 The full list is in the header of `packages/core/src/publish/widening.ts` in the Tallied repo.
 
