@@ -4,7 +4,10 @@
   "languages": {
     "top": 5,
     "minShare": 0.01,
-    "hide": []
+    "hide": [
+      "Markdown",
+      "JSON"
+    ]
   },
   "cards": {
     "layout": "signal",
