@@ -17,3 +17,7 @@ named:
   owners: [aylet-studios]
 private:
   showCount: true
+languages:
+  hide:
+    - Markdown
+    - JSON
